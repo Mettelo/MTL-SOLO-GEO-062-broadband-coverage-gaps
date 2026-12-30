@@ -1,0 +1,6 @@
+test_id,test_name,procedure,expected,actual,status,evidence_path,remediation_retest
+"T1","Geography grain","Check code uniqueness and year alignment.","No duplicate LADs or mixed totals.","","NOT RUN","",""
+"T2","Rate bounds","Test 0,100,101 and missing percent.","Valid 0–100; invalid/missing flagged not zero-filled.","","NOT RUN","",""
+"T3","Join reconciliation","Compare both sides and verify five codes/rates.","Every input eligible code accounted for, exact source values.","","NOT RUN","",""
+"T4","Gap check","Independently calculate five gaps and ranking.","Agreement at source precision.","","NOT RUN","",""
+"T5","Rerun","Refresh from original files.","Same matched rows, gaps and ranking.","","NOT RUN","",""

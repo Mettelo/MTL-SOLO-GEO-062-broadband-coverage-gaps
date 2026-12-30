@@ -18,6 +18,33 @@ Download only Ofcom fixed broadband coverage ZIP and extract LA-level table (not
 
 Use the file links rather than downloading the entire source repository. Alternatives are publisher sources or official catalogue routes for the **same data** unless the project already states a bounded fallback. They are not interchangeable editions. Do not obtain an unrelated dataset from an unverified repost. Source links/metadata were identified in the publisher listing or prior project source register; constructed ArcGIS exports and binary endpoints have not been end-to-end downloaded in this review. If a link fails, follow its publisher page, record the exact actual file and report unresolved failures. A web crawler being unable to read a binary is not proof it is unavailable in a browser.
 
+## Beginner walkthrough — get the exact data into QGIS
+
+### Common download and opening steps (no coding required)
+
+1. Install [QGIS LTR](https://qgis.org/download/) if not already installed. On your computer, open your project folder and create `data/raw/` and `data/processed/` if they do not exist. The filenames below are suggested local names, not guaranteed publisher filenames; record original name and edition in the [source manifest](metadata/SOURCE_MANIFEST.md).
+2. Click the first route for **each required input**. When it opens a ZIP, save it, then right-click → Extract All (Windows) or double-click the ZIP (macOS). For a Shapefile, keep the .shp, .shx, .dbf and .prj files together in the extracted folder. Never try to open a ZIP as a CSV.
+3. QGIS → Layer → Add Layer → Add Vector Layer → File → Browse to the .gpkg (or .shp) → Add. Where a GeoPackage contains several layers, choose those identified below. Right-click a layer → Open Attribute Table to confirm it has records.
+4. For a feature-service fallback: QGIS → Data Source Manager → ArcGIS REST Server (called ArcGIS Feature Server in some versions) → New → paste the service URL → OK → Connect → choose the listed feature layer → Add. Right-click layer → Export → Save Features As → GeoPackage. Select or filter study-area features before exporting where feasible; tick Save only selected features if you made a selection. If the service is inaccessible, return to the catalogue route; do not use a map screenshot or tile as analytical geometry.
+5. If the direct file opens an HTML error or is empty, use the alternative route beside it. For a CSV that opens as text in the browser, save the actual CSV, not a web page. If national files are large, use offered local-area downloads, or filter and save a local subset in QGIS; national downloads may still be necessary depending on the source. Do not upload bulk source data to GitHub unless the licence allows it and Mettelo has approved redistribution.
+
+**Required inputs (three downloads):**
+
+| Input | Exact route and file choice | Suggested local name |
+|---|---|---|
+| July 2026 fixed broadband coverage | [Direct ZIP](https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/infrastructure-research/connected-nations-2026/202607-fixed-broadband-coverage.zip?v=429140) → if unavailable open [Ofcom data downloads 2026](https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/connected-nations-2026/data-downloads-2026), find July 2026 and Fixed broadband coverage, download its ZIP. Extract, choose the local and unitary authority coverage table, and retain field definitions. Do not download postcode coverage or full-fibre take-up as substitutes. | `data/raw/ofcom_coverage/` |
+| LAD polygons | [LAD 2025 GeoPackage](https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/54b2a8f849f743aea669488cab415c8f/geoPackage?layers=0) → if unavailable, open the [ONS LAD catalogue](https://www.data.gov.uk/dataset/e2f256dc-9313-487b-8190-46b0da8c2798/local-authority-districts-december-2025-boundaries-uk-bgc), follow the ONS portal resource, choose Download → GeoPackage (or Shapefile as a ZIP). Keep the December 2025 BGC edition, unless an official matching geography vintage is required. | `data/raw/lad_2025.gpkg` |
+| LAD-to-region membership | [LAD-to-region CSV](https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/1c17a07ff8fc44218883049f0afa3de1/csv?layers=0) → if unavailable, open the [ONS lookup catalogue](https://www.data.gov.uk/dataset/c1d7290e-c00c-411d-a499-32e222b7bb59/local-authority-district-to-region-april-2025-lookup-in-en-v21), follow the ONS resource and choose Download → CSV. Use the matching LAD vintage and verify actual code fields. | `data/raw/lad_region_lookup.csv` |
+
+**What to do in QGIS before analysis**
+
+1. Open the extracted coverage table in Excel/LibreOffice. Find geography code, full-fibre availability, premises definition and units. Filter LAD rows, not country totals; export working CSV with codes stored as text.
+2. Open the ONS lookup and filter the region to Yorkshire and The Humber. Match the selected LAD codes to the Ofcom table and boundary; investigate missing or unmatched codes rather than guessing from names.
+3. Add the GeoPackage as a vector layer. Add the working coverage CSV via Layer → Add Layer → Add Delimited Text Layer → No geometry. Use Processing Toolbox → Join attributes by field value, with the official LAD code in each layer. Preserve unmatched LADs and inspect them separately.
+4. Data check: open one matched LAD's attribute table, verify its full-fibre availability against the raw Ofcom file, confirm premises type and units, and count duplicate/unmatched codes. Continue to the [getting-started instructions](../project/GETTING_STARTED.md) only with a defensible regional dataset.
+
+**Before moving on:** check off every required input in the [source manifest](metadata/SOURCE_MANIFEST.md), including acquisition route, source vintage, file size, attribution and the first successful data check. For menu help see the [QGIS training manual](https://docs.qgis.org/latest/en/docs/training_manual/) and [join tool reference](https://doc.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html). These routes are publisher-listed or official export/service routes; this guide does not claim that each binary download has been tested. If all official routes fail, stop and report the exact link, error and file needed to Mettelo rather than choosing unrelated data.
+
 ## How to save a file (Windows, macOS, Linux)
 
 1. Make `data/raw/` in your local project. Click a direct file link; if it opens a CSV/JSON in the browser, use Save As (not Save Webpage HTML). On GitHub file view use Download raw file; on Hugging Face use a /resolve/ link instead of the preview.

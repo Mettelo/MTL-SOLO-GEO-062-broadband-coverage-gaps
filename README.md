@@ -19,6 +19,15 @@ You will deliver a focused, reproducible prototype or analysis, not a production
 2. **[ONS local authority boundaries](https://www.data.gov.uk/dataset/e2f256dc-9313-487b-8190-46b0da8c2798/local-authority-districts-december-2025-boundaries-uk-bgc)** — Download GeoPackage or Shapefile, use LAD code; verify geography vintage matches Ofcom. If not use publisher-matching boundaries.
    - Rights: OGL; credit ONS and OS. https://www.ons.gov.uk/methodology/geography/licences
 
+### Direct access and exact file selection
+
+- **[Ofcom fixed broadband coverage ZIP](https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/infrastructure-research/connected-nations-2026/202607-fixed-broadband-coverage.zip?v=429140)** — Extract archive, find local/unitary authority coverage data (not postcode or take-up).
+- **[Ofcom coverage data notes](https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/connected-nations-2026/data-downloads-2026)** — Click About this data: Fixed broadband coverage and full fibre take-up; inspect metric definitions.
+- **[ONS LAD GeoPackage](https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/54b2a8f849f743aea669488cab415c8f/geoPackage?layers=0)** — Select published vintage; catalogue fallback in README.
+- **[ONS LAD-to-region lookup](https://www.data.gov.uk/dataset/0d3aa3a1-1bed-4202-b786-759e806a024c/local-authority-district-to-region-april-2025-lookup-in-en-v2)** — Download CSV via Data links or linked ArcGIS Hub; verify codes align with Ofcom release.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.
+
 **What to look for:** Local authority code/name, geography level, reference period, full-fibre availability rate, eligible premises and covered premises if published, official England benchmark (same premises definition).
 
 **Scope:** One English region; July 2026 snapshot; local authority-level full-fibre availability only, with England published comparable benchmark if present.
@@ -40,6 +49,10 @@ Keep original files locally, document exact acquisition details and confirm righ
 3. **Build and analyse:** Calculate gap = compatible benchmark minus authority percentage in percentage points; if no official benchmark use an explicitly labelled unweighted median of eligible authorities. Never average rates as a regional coverage estimate.
 4. **Evaluate and validate:** Create graduated coverage map with no-data category and ranked scorecard. Verify five source figures and matched codes independently.
 5. **Recommend and hand over:** Recommend three low-availability authorities; distinguish coverage from adoption, affordability, quality or actual connectivity.
+
+**Recommended path:** Default: Yorkshire and The Humber; July 2026 coverage snapshot, LADs only.
+
+For exact software actions and first working example, follow the [Practical implementation walkthrough](project/PRACTICAL_WALKTHROUGH.md). **First successful checkpoint:** One known local authority is matched by geographic code, one source coverage rate agrees exactly with your working table, and the region filter is documented.
 
 **Tools:** QGIS or GeoPandas; CSV spreadsheet/LibreOffice for independent checks.
 

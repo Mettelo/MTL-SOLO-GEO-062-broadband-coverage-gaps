@@ -15,6 +15,31 @@ Read [README](../README.md), [business case](BUSINESS_CONTEXT.md) and [brief](PR
 
 Open actual files, compare headers to publisher notes, record grain/units and observed row counts in [source manifest](../data/metadata/SOURCE_MANIFEST.md). **Checkpoint:** Open the coverage file and identify a value, unit, geography code and its matching boundary.
 
+### Direct access and exact file selection
+
+- **[Ofcom fixed broadband coverage ZIP](https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/multi-sector/infrastructure-research/connected-nations-2026/202607-fixed-broadband-coverage.zip?v=429140)** — Extract archive, find local/unitary authority coverage data (not postcode or take-up).
+- **[Ofcom coverage data notes](https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/connected-nations-2026/data-downloads-2026)** — Click About this data: Fixed broadband coverage and full fibre take-up; inspect metric definitions.
+- **[ONS LAD GeoPackage](https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/54b2a8f849f743aea669488cab415c8f/geoPackage?layers=0)** — Select published vintage; catalogue fallback in README.
+- **[ONS LAD-to-region lookup](https://www.data.gov.uk/dataset/0d3aa3a1-1bed-4202-b786-759e806a024c/local-authority-district-to-region-april-2025-lookup-in-en-v2)** — Download CSV via Data links or linked ArcGIS Hub; verify codes align with Ofcom release.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.
+
+## Practical tool instructions
+
+### Recommended starting choice
+Default: Yorkshire and The Humber; July 2026 coverage snapshot, LADs only.
+
+### First five practical steps
+1. Unzip coverage data. Open LibreOffice Calc or pandas and inspect sheets/files; select LAD code, full-fibre availability (not take-up) and its premises base. Confirm whether rates are 0–100 or 0–1 using metadata. Save selected rows as `data/processed/lad_coverage.csv`.
+2. Download ONS LAD-to-region CSV and filter region name to Yorkshire and The Humber, then join by LAD code (verify observed join fields before use). Check selected LAD universe and unmatched codes; use official region lookup instead of name guessing.
+3. In QGIS add boundary using Add Vector Layer and coverage CSV using Add Delimited Text Layer > No geometry. Processing Toolbox > Join attributes by field value: LAD boundary code vs coverage code. Keep unmatched polygons and record both join directions.
+4. Calculate a benchmark gap using Field Calculator or pandas. Use official England rate with same premises definition if present, otherwise unweighted regional median of known LAD rates; clearly label choice. Do not calculate regional coverage by simple mean of LAD percentages.
+5. Style the joined polygons with Graduated symbology on availability, add separate no-data colour, label date and premises type, export GeoPackage and ranking table. Independently verify five rows with raw file; sort known rates ascending, tie-break by LAD code.
+
+**Stop-and-check:** One known local authority is matched by geographic code, one source coverage rate agrees exactly with your working table, and the region filter is documented.
+
+[Dedicated walkthrough](PRACTICAL_WALKTHROUGH.md).
+
 ## Day 1–2 — Discovery
 
 Read Ofcom definitions; isolate one geography level, premises type and period. Validate percentages and codes, remove country totals from LAD rows.

@@ -30,3 +30,6 @@ submission/              # completed evidence index
 outputs/broadband_scorecard.csv: lad_code, lad_name, coverage_pct, benchmark_pct, gap_pp, rank, match_status, period; outputs/broadband.gpkg, outputs/coverage_map.png.
 
 Use clear relative paths and preserve data licensing. Add files as you implement; placeholders are not completed work.
+
+
+The master also contains `project/PRACTICAL_WALKTHROUGH.md`, the recommended implementation pathway.
